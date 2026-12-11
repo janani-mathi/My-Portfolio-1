@@ -54,22 +54,43 @@
     .btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:600;padding:.8rem 1.5rem;border-radius:10px}
     .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
 
-    /* Responsive preview: the one memorable moment (plays twice, then rests) */
-    .stage{background:var(--ink-2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.5rem 1.5rem 1.75rem}
+    /* Hero preview: drag the handle to resize the page */
+    .stage{background:var(--ink-2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.5rem 2.25rem 1.25rem 1.5rem;width:100%;display:flex;flex-direction:column}
     .stage-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);margin-bottom:1rem}
-    .stage-track{display:flex;justify-content:center}
-    .vp{width:100%;container-type:inline-size;animation:squeeze 8s ease-in-out .8s 2}
-    @keyframes squeeze{0%,100%{width:100%}40%,60%{width:42%}}
-    .vp-in{background:#fff;border-radius:12px;overflow:hidden;color:var(--ink)}
+    .rz-track{position:relative;flex:1;min-height:360px;display:flex}
+    .rz-pane{position:relative;width:100%;container-type:inline-size;animation:hint 3.4s ease-in-out 1.2s 1}
+    @keyframes hint{0%,100%{width:100%}45%,60%{width:56%}}
+    .vp-in{background:#fff;border-radius:12px;overflow:hidden;color:var(--ink);height:100%;display:flex;flex-direction:column}
+    .rz-handle{position:absolute;top:0;bottom:0;right:-26px;width:28px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:ew-resize;touch-action:none}
+    .rz-handle::before{content:"";width:6px;height:64px;border-radius:3px;background:var(--hl);transition:background .15s}
+    .rz-handle:hover::before{background:#fff}
     .vp-bar{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid var(--line)}
     .vp-bar b{width:8px;height:8px;border-radius:50%;background:var(--line)}
-    .vp-body{padding:16px;display:grid;gap:12px}
-    .vp-h{height:14px;width:60%;background:var(--ink);border-radius:4px}
-    .vp-p{height:8px;width:85%;background:var(--line);border-radius:4px}
-    .vp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
-    .vp-grid i{height:64px;border-radius:8px;background:var(--tint)}
-    .vp-grid i:first-child{background:var(--accent)}
-    @container (max-width:230px){.vp-grid{grid-template-columns:1fr}.vp-grid i{height:34px}}
+    .vp-url{flex:1;height:14px;margin-left:8px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+    .vp-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+    .vp-nav{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .vp-logo{width:18px;height:18px;border-radius:5px;background:var(--ink)}
+    .vp-links{display:flex;align-items:center;gap:8px;margin-left:auto}
+    .vp-links i{width:26px;height:6px;border-radius:3px;background:var(--line)}
+    .vp-links i:last-child{width:34px;height:16px;border-radius:999px;background:var(--accent)}
+    .vp-h{height:16px;width:70%;background:var(--ink);border-radius:4px;margin-top:6px}
+    .vp-h.s{width:48%;margin-top:-4px}
+    .vp-p{height:8px;width:88%;background:var(--line);border-radius:4px}
+    .vp-p.s{width:62%}
+    .vp-btns{display:flex;gap:8px}
+    .vp-btns i{height:22px;width:72px;border-radius:7px;background:var(--accent)}
+    .vp-btns i+i{background:#fff;border:1px solid var(--line)}
+    .vp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
+    .vp-card{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px}
+    .vp-img{height:56px;border-radius:6px;background:var(--tint)}
+    .vp-card:first-child .vp-img{background:var(--accent)}
+    .vp-ln{height:6px;border-radius:3px;background:var(--line)}
+    .vp-ln.s{width:60%}
+    .stage-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:var(--soft)}
+    .stage-meta strong{color:#fff;font-weight:600}
+    .stage-meta span:last-child{font-variant-numeric:tabular-nums}
+    @container (max-width:330px){.vp-links i:not(:last-child){display:none}.vp-url{display:none}}
+    @container (max-width:230px){.vp-grid{grid-template-columns:1fr}.vp-img{height:26px}.vp-card .vp-ln.s{display:none}.vp-btns i+i{display:none}}
 
     /* Skills: grouped rows instead of identical cards */
     .skill-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 3rem;padding:2rem 0;border-top:1px solid var(--line)}
@@ -80,9 +101,9 @@
     .chips li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-weight:500;font-size:.95rem}
     @media (max-width:767.98px){.skill-row{grid-template-columns:1fr}}
 
-    /* Projects */
+    /* Projects: real-looking previews on a tinted panel */
     .projects{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .project + .project{margin-top:5rem}
+    .project + .project{margin-top:5.5rem}
     .kind{color:var(--accent);font-weight:600;font-size:.95rem;margin-bottom:.3rem}
     .project h3{font-size:clamp(1.7rem,3.5vw,2.2rem);margin-bottom:.8rem}
     .project p{color:var(--muted)}
@@ -90,14 +111,40 @@
     .tags li{border:1px solid var(--line);border-radius:6px;padding:.25rem .7rem;font-size:.88rem;font-weight:500}
     .more{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
     .more:hover{color:var(--accent)}
-    .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 24px 48px -30px rgba(15,31,61,.5);transition:transform .25s}
-    .shot:hover{transform:translateY(-4px)}
-    .shot-bar{height:32px;border-bottom:1px solid var(--line);background:var(--white);display:flex;align-items:center;gap:6px;padding:0 12px}
-    .shot-bar b{width:9px;height:9px;border-radius:50%;background:var(--line)}
-    .shot-screen{height:250px;background:var(--tint);display:grid;gap:14px;padding:20px;grid-template-columns:repeat(3,1fr)}
-    .shot-screen i{background:#fff;border:1px solid var(--line);border-radius:8px}
-    .store i:first-child{background:var(--accent)}
-    .board i:nth-child(2){background:linear-gradient(var(--accent),var(--accent)) 12px 12px/calc(100% - 24px) 40px no-repeat #fff}
+    .panel{background:var(--tint);border-radius:22px;padding:clamp(1rem,3.5vw,2.25rem)}
+    .frame{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 50px -28px rgba(15,31,61,.55)}
+    .frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+    .frame-bar b{width:9px;height:9px;border-radius:50%;background:var(--line)}
+    .frame-url{flex:1;height:16px;margin-left:10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+    .frame-body{padding:16px;min-height:290px;font-size:.7rem;color:var(--muted)}
+    .ln{display:block;height:7px;border-radius:4px;background:var(--line)}
+    .ln.s{width:60%}
+    /* store */
+    .st-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .st-logo{width:22px;height:22px;border-radius:6px;background:var(--ink)}
+    .st-search{flex:1;height:22px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+    .st-cart{position:relative;width:22px;height:22px;border-radius:6px;border:2px solid var(--ink)}
+    .st-cart i{position:absolute;top:-8px;right:-8px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:#fff;font:600 .6rem/16px var(--sans);text-align:center;font-style:normal}
+    .st-chips{display:flex;gap:6px;margin-bottom:12px}
+    .st-chips span{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-weight:500}
+    .st-chips .on{background:var(--ink);border-color:var(--ink);color:#fff}
+    .st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .st-item{display:grid;gap:6px}
+    .st-img{height:92px;border-radius:8px;background:var(--tint)}
+    .st-item:nth-child(1) .st-img{background:var(--accent)}
+    .st-item:nth-child(2) .st-img{background:var(--hl)}
+    .st-item:nth-child(4) .st-img{background:var(--ink-2)}
+    .pr{width:38px;height:14px;border-radius:999px;background:var(--ink)}
+    /* board */
+    .bd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .bd-col{background:var(--paper);border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start}
+    .bd-col h4{font:600 .72rem var(--sans);color:var(--ink);margin:0 0 2px}
+    .bd-card{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px}
+    .bd-card .tag{width:30px;height:6px;border-radius:3px;background:var(--hl)}
+    .bd-card.done{opacity:.6}
+    .bd-card.lift{border-color:var(--accent);box-shadow:0 14px 24px -12px rgba(47,79,209,.55);transform:translate(-26px,-8px) rotate(-3deg)}
+    .bd-card.lift .tag{background:var(--accent)}
+    @media (max-width:575.98px){.st-grid{grid-template-columns:repeat(2,1fr)}.bd{grid-template-columns:1fr 1fr}.bd-col:last-child{display:none}.bd-card.lift{transform:none}}
 
     /* Contact */
     .contact{background:var(--ink);color:#fff}
@@ -116,7 +163,7 @@
     .footer a:hover{color:#fff}
 
     @media (max-width:991.98px){.py-section{padding:4.5rem 0}.project + .project{margin-top:3.5rem}}
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vp{animation:none}.shot{transition:none}.shot:hover{transform:none}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rz-pane{animation:none}}
   </style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
@@ -149,15 +196,29 @@
             <a href="#projects" class="btn btn-main me-2 mb-2">View projects</a>
             <a href="#contact" class="btn btn-ghost mb-2">Contact me</a>
           </div>
-          <div class="col-lg-5" aria-hidden="true">
+          <div class="col-lg-5 d-flex align-self-stretch">
             <div class="stage">
-              <div class="stage-label"><span>Responsive by default</span><span>Any screen</span></div>
-              <div class="stage-track">
-                <div class="vp"><div class="vp-in">
-                  <div class="vp-bar"><b></b><b></b><b></b></div>
-                  <div class="vp-body"><div class="vp-h"></div><div class="vp-p"></div><div class="vp-p" style="width:65%"></div><div class="vp-grid"><i></i><i></i><i></i></div></div>
-                </div></div>
+              <div class="stage-label"><span>Responsive by default</span><span>Drag to resize</span></div>
+              <div class="rz-track" id="rzTrack">
+                <div class="rz-pane" id="rzPane">
+                  <div class="vp-in" aria-hidden="true">
+                    <div class="vp-bar"><b></b><b></b><b></b><span class="vp-url"></span></div>
+                    <div class="vp-body">
+                      <div class="vp-nav"><span class="vp-logo"></span><span class="vp-links"><i></i><i></i><i></i></span></div>
+                      <div class="vp-h"></div><div class="vp-h s"></div>
+                      <div class="vp-p"></div><div class="vp-p s"></div>
+                      <div class="vp-btns"><i></i><i></i></div>
+                      <div class="vp-grid">
+                        <div class="vp-card"><span class="vp-img"></span><span class="vp-ln"></span><span class="vp-ln s"></span></div>
+                        <div class="vp-card"><span class="vp-img"></span><span class="vp-ln"></span><span class="vp-ln s"></span></div>
+                        <div class="vp-card"><span class="vp-img"></span><span class="vp-ln"></span><span class="vp-ln s"></span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="rz-handle" id="rzHandle" type="button" role="slider" aria-label="Preview width" aria-orientation="horizontal" aria-valuemin="384" aria-valuemax="1280" aria-valuenow="1280" aria-valuetext="Desktop, 1280 pixels"></button>
+                </div>
               </div>
+              <div class="stage-meta" aria-hidden="true"><span><strong id="vpName">Desktop</strong></span><span id="vpWidth">1280px</span></div>
             </div>
           </div>
         </div>
@@ -191,7 +252,19 @@
         <p class="sec-lead">Selected work, with the code on GitHub.</p>
 
         <article class="project row align-items-center g-5">
-          <div class="col-lg-7"><div class="shot" aria-hidden="true"><div class="shot-bar"><b></b><b></b><b></b></div><div class="shot-screen store"><i></i><i></i><i></i></div></div></div>
+          <div class="col-lg-7" aria-hidden="true"><div class="panel"><div class="frame">
+            <div class="frame-bar"><b></b><b></b><b></b><span class="frame-url"></span></div>
+            <div class="frame-body">
+              <div class="st-top"><span class="st-logo"></span><span class="st-search"></span><span class="st-cart"><i>2</i></span></div>
+              <div class="st-chips"><span class="on">All</span><span>Shoes</span><span>Bags</span><span>Watches</span></div>
+              <div class="st-grid">
+                <div class="st-item"><span class="st-img"></span><span class="ln"></span><span class="pr"></span></div>
+                <div class="st-item"><span class="st-img"></span><span class="ln"></span><span class="pr"></span></div>
+                <div class="st-item"><span class="st-img"></span><span class="ln"></span><span class="pr"></span></div>
+                <div class="st-item"><span class="st-img"></span><span class="ln"></span><span class="pr"></span></div>
+              </div>
+            </div>
+          </div></div></div>
           <div class="col-lg-5">
             <p class="kind">E-commerce</p>
             <h3>Shopline Store</h3>
@@ -202,7 +275,26 @@
         </article>
 
         <article class="project row align-items-center g-5 flex-lg-row-reverse">
-          <div class="col-lg-7"><div class="shot" aria-hidden="true"><div class="shot-bar"><b></b><b></b><b></b></div><div class="shot-screen board"><i></i><i></i><i></i></div></div></div>
+          <div class="col-lg-7" aria-hidden="true"><div class="panel"><div class="frame">
+            <div class="frame-bar"><b></b><b></b><b></b><span class="frame-url"></span></div>
+            <div class="frame-body">
+              <div class="bd">
+                <div class="bd-col"><h4>To do</h4>
+                  <span class="bd-card"><span class="tag"></span><span class="ln"></span><span class="ln s"></span></span>
+                  <span class="bd-card"><span class="tag"></span><span class="ln"></span></span>
+                </div>
+                <div class="bd-col"><h4>Doing</h4>
+                  <span class="bd-card lift"><span class="tag"></span><span class="ln"></span><span class="ln s"></span></span>
+                  <span class="bd-card"><span class="tag"></span><span class="ln"></span></span>
+                </div>
+                <div class="bd-col"><h4>Done</h4>
+                  <span class="bd-card done"><span class="tag"></span><span class="ln"></span></span>
+                  <span class="bd-card done"><span class="tag"></span><span class="ln s"></span></span>
+                  <span class="bd-card done"><span class="tag"></span><span class="ln"></span></span>
+                </div>
+              </div>
+            </div>
+          </div></div></div>
           <div class="col-lg-5">
             <p class="kind">Productivity</p>
             <h3>TaskFlow Board</h3>
@@ -247,6 +339,32 @@
         if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
       });
     });
+    // Hero preview: drag, or use the arrow keys, to resize the page
+    (function () {
+      var track = document.getElementById('rzTrack'), pane = document.getElementById('rzPane'), handle = document.getElementById('rzHandle');
+      var name = document.getElementById('vpName'), width = document.getElementById('vpWidth');
+      var MIN = 30, pct = 100, dragging = false;
+      function setPct(p) { pct = Math.max(MIN, Math.min(100, p)); pane.style.animation = 'none'; pane.style.width = pct + '%'; }
+      function label(px) { return px >= 900 ? 'Desktop' : px >= 600 ? 'Tablet' : 'Mobile'; }
+      function fromX(x) { var r = track.getBoundingClientRect(); setPct((x - r.left) / r.width * 100); }
+      handle.addEventListener('pointerdown', function (e) { dragging = true; handle.setPointerCapture(e.pointerId); e.preventDefault(); });
+      handle.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
+      handle.addEventListener('pointerup', function () { dragging = false; });
+      handle.addEventListener('pointercancel', function () { dragging = false; });
+      handle.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : 0;
+        if (step) { setPct((pane.clientWidth / track.clientWidth * 100) + step); e.preventDefault(); }
+        else if (e.key === 'Home') { setPct(MIN); e.preventDefault(); }
+        else if (e.key === 'End') { setPct(100); e.preventDefault(); }
+      });
+      if (window.ResizeObserver) new ResizeObserver(function () {
+        var full = track.clientWidth; if (!full) return;
+        var px = Math.round(1280 * pane.clientWidth / full);
+        name.textContent = label(px); width.textContent = px + 'px';
+        handle.setAttribute('aria-valuenow', px);
+        handle.setAttribute('aria-valuetext', label(px) + ', ' + px + ' pixels');
+      }).observe(pane);
+    })();
     // Copy email with confirmation
     (function () {
       var btn = document.getElementById('copyBtn'), status = document.getElementById('copyStatus');
